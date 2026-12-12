@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>MOHAMMED &amp; AMAL — Wedding Invitation &amp; RSVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cream-bg: #F7F3EC;
+    --paper-soft: #FBF9F5;
+    --sage-dark: #4E6655;
+    --sage-mid: #7A8B7D;
+    --gold-line: #C2A266;
+    --gold-deep: #A38144;
+    --text-ink: #374239;
+    --text-muted: #6A746C;
+    --hairline: rgba(194, 162, 102, 0.35);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: var(--cream-bg);
+    color: var(--text-ink);
+    font-family: 'Cairo', 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  #coverOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EFE8DC;
+    cursor: pointer;
+    transition: opacity 0.55s ease, transform 0.65s ease;
+    user-select: none;
+  }
+
+  #coverOverlay.opening {
+    opacity: 0;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+
+  #coverOverlay.hidden {
+    display: none !important;
+  }
+
+  .cover-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  #coverCanvas {
+    width: 100%;
+    height: 100%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 22px 50px rgba(45, 56, 48, 0.16);
+    display: block;
+    background: #F3EAE0;
+  }
+
+  #waxSealHit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 124px;
+    height: 124px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 5;
+  }
+
+  .editorial-page {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 36px 22px 84px;
+    position: relative;
+  }
+
+  .top-nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--hairline);
+    margin-bottom: 44px;
+  }
+
+  .top-nav a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-family: 'Cinzel', 'Cairo', serif;
+    font-size: 11.5px;
+    letter-spacing: 2.2px;
+    transition: color 0.2s ease;
+  }
+
+  .top-nav a:hover {
+    color: var(--sage-dark);
+  }
+
+  .editorial-hero {
+    text-align: center;
+    padding: 12px 8px 46px;
+    position: relative;
+  }
+
+  .basmala {
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+    color: var(--sage-dark);
+    margin-bottom: 4px;
+    line-height: 1.6;
+  }
+
+  .quran-verse {
+    font-family: 'Amiri', serif;
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin: 0 auto;
+    max-width: 420px;
+  }
+
+  .quran-ref {
+    font-family: 'Amiri', serif;
+    font-size: 13px;
+    color: var(--gold-deep);
+    margin-top: 2px;
+  }
+
+  .hero-kicker {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: var(--sage-mid);
+    margin-top: 28px;
+    direction: ltr;
+  }
+
+  .hero-couple {
+    margin-top: 14px;
+    direction: ltr;
+  }
+
+  .hero-name {
+    font-family: 'Alex Brush', 'Great Vibes', 'Cormorant Garamond', cursive, serif;
+    font-style: italic;
+    font-size: clamp(50px, 10.5vw, 76px);
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    color: var(--sage-dark);
+    line-height: 1.15;
+    padding: 0 8px;
+  }
+
+  .hero-amp {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--gold-deep);
+    margin: 4px 0;
+    line-height: 1.1;
+  }
+
+  .hero-date-line {
+    font-family: 'Alex Brush', 'Cormorant Garamond', cursive, serif;
+    font-style: italic;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--text-ink);
+    margin-top: 22px;
+    direction: ltr;
+  }
+
+  .hero-city-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    direction: ltr;
+  }
+
+  .editorial-rule {
+    width: 110px;
+    height: 1px;
+    background: var(--hairline);
+    margin: 42px auto;
+  }
+
+  .editorial-section {
+    text-align: center;
+    padding: 8px 10px 12px;
+  }
+
+  .section-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 11.5px;
+    letter-spacing: 3.2px;
+    color: var(--gold-deep);
+    margin-bottom: 10px;
+    direction: ltr;
+  }
+
+  .section-heading {
+    font-family: 'Cinzel', serif;
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: 2.2px;
+    color: var(--sage-dark);
+    margin: 0 0 10px;
+    direction: ltr;
+  }
+
+  .section-copy {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18.5px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    max-width: 460px;
+    margin: 0 auto 22px;
+    direction: ltr;
+  }
+
+  .outline-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 1px solid var(--gold-line);
+    background: transparent;
+    color: var(--gold-deep);
+    font-family: 'Cinzel', serif;
+    font-size: 11.5px;
+    letter-spacing: 2.2px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+    direction: ltr;
+  }
+
+  .outline-pill-btn:hover {
+    background: rgba(194, 162, 102, 0.14);
+  }
+
+  .solid-rsvp-btn {
+    margin-top: 8px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: none;
+    background: var(--sage-dark);
+    color: #FAF7F2;
+    font-family: 'Cinzel', serif;
+    font-size: 12.5px;
+    letter-spacing: 2.4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.22s ease, transform 0.2s ease;
+    direction: ltr;
+  }
+
+  .solid-rsvp-btn:hover {
+    background: #3E4D42;
+    transform: translateY(-1px);
+  }
+
+  .deadline-note {
+    margin-top: 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 2.2px;
+    color: var(--text-muted);
+    direction: ltr;
+  }
+
+  .deadline-note span {
+    display: block;
+    color: var(--gold-deep);
+    font-size: 12.5px;
+    margin-top: 3px;
+  }
+
+  .editorial-footer {
+    margin-top: 52px;
+    padding-top: 26px;
+    border-top: 1px solid var(--hairline);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  #secretHeartBtn {
+    background: rgba(194, 162, 102, 0.1);
+    border: 1px solid rgba(194, 162, 102, 0.35);
+    border-radius: 999px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-deep);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  #secretHeartBtn:hover {
+    background: rgba(194, 162, 102, 0.2);
+    transform: translateY(-1px);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(34, 42, 36, 0.56);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .rsvp-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    max-height: 88vh;
+    background: var(--paper-soft);
+    border-radius: 20px;
+    box-shadow: 0 28px 65px rgba(24, 31, 26, 0.35);
+    border: 1px solid rgba(194, 162, 102, 0.4);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .modal-close-btn {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(194, 162, 102, 0.45);
+    background: var(--paper-soft);
+    color: var(--text-ink);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rsvp-modal-scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 24px 20px 18px;
+  }
+
+  .modal-header-center {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .modal-title-en {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: var(--sage-dark);
+    margin: 6px 0 2px;
+    direction: ltr;
+  }
+
+  .modal-subtitle {
+    font-size: 13.5px;
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--text-muted);
+    margin: 4px 0 0;
+    direction: ltr;
+  }
+
+  .field-group {
+    margin-bottom: 15px;
+  }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-ink);
+    margin-bottom: 6px;
+    direction: ltr;
+  }
+
+  .text-input, .textarea-input {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid rgba(194, 162, 102, 0.45);
+    background: #FFFDF9;
+    color: var(--text-ink);
+    font-family: 'Cairo', 'Cormorant Garamond', serif;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .text-input:focus, .textarea-input:focus {
+    border-color: var(--sage-dark);
+    box-shadow: 0 0 0 3px rgba(78, 102, 85, 0.12);
+  }
+
+  .attendance-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .choice-btn {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(194, 162, 102, 0.45);
+    background: #FFFDF9;
+    color: var(--text-ink);
+    font-family: 'Cormorant Garamond', 'Cairo', serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    direction: ltr;
+  }
+
+  .choice-btn.active-accept {
+    border-color: var(--sage-dark);
+    background: rgba(78, 102, 85, 0.12);
+    color: var(--sage-dark);
+  }
+
+  .choice-btn.active-decline {
+    border-color: var(--gold-deep);
+    background: rgba(194, 162, 102, 0.16);
+    color: #6B5226;
+  }
+
+  .family-members-box {
+    background: #F4EEE3;
+    border: 1px solid rgba(194, 162, 102, 0.35);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    direction: ltr;
+  }
+
+  .family-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--sage-dark);
+  }
+
+  .family-count-badge {
+    background: var(--sage-dark);
+    color: #FAF6EE;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+
+  .family-member-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .remove-member-btn {
+    width: 34px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    border: 1px solid rgba(176, 74, 74, 0.35);
+    background: #FFF6F6;
+    color: #9E3B3B;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .add-family-btn {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px dashed var(--sage-dark);
+    background: rgba(78, 102, 85, 0.06);
+    color: var(--sage-dark);
+    font-family: 'Cormorant Garamond', 'Cairo', serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .rsvp-modal-footer {
+    flex-shrink: 0;
+    padding: 12px 20px 16px;
+    background: var(--paper-soft);
+    border-top: 1px solid rgba(194, 162, 102, 0.3);
+  }
+
+  .submit-rsvp-btn {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: none;
+    background: var(--sage-dark);
+    color: #FAF6EE;
+    font-family: 'Cinzel', 'Cairo', serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .rsvp-success-msg {
+    display: none;
+    text-align: center;
+    padding: 28px 18px;
+    direction: ltr;
+  }
+
+  .rsvp-success-msg.show {
+    display: block;
+  }
+
+  .admin-modal-card {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    max-height: 88vh;
+    background: var(--paper-soft);
+    border-radius: 20px;
+    padding: 22px 20px;
+    overflow-y: auto;
+    box-shadow: 0 28px 65px rgba(24, 31, 26, 0.38);
+    border: 1px solid rgba(194, 162, 102, 0.45);
+  }
+
+  .admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .stat-box {
+    background: #F3ECE0;
+    border: 1px solid rgba(194, 162, 102, 0.3);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--sage-dark);
+  }
+
+  .stat-lbl {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .family-card-item {
+    background: #FFFDF9;
+    border: 1px solid rgba(194, 162, 102, 0.4);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+  }
+
+  .family-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .status-pill {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .status-yes {
+    background: rgba(78, 102, 85, 0.14);
+    color: var(--sage-dark);
+  }
+
+  .status-no {
+    background: rgba(163, 129, 68, 0.16);
+    color: #7A591E;
+  }
+
+  .members-list-ol {
+    margin: 6px 0 8px;
+    padding-right: 20px;
+    font-size: 13.5px;
+    color: var(--text-ink);
+  }
+
+  .admin-actions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 14px;
+  }
+
+  .small-action-btn {
+    padding: 8px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(194, 162, 102, 0.5);
+    background: #F6F0E6;
+    color: var(--text-ink);
+    font-family: 'Cairo', serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .small-action-btn.primary {
+    background: var(--sage-dark);
+    color: #FAF6EE;
+    border-color: var(--sage-dark);
+  }
+
+  .small-action-btn.danger {
+    background: #FFF4F4;
+    color: #9E3B3B;
+    border-color: rgba(158, 59, 59, 0.35);
+  }
+
+  .sync-status-note {
+    font-size: 12px;
+    color: var(--text-ink);
+    background: rgba(194, 162, 102, 0.14);
+    border: 1px solid rgba(194, 162, 102, 0.35);
+    border-radius: 10px;
+    padding: 9px 11px;
+    margin-bottom: 10px;
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+
+<div id="coverOverlay" role="button" tabindex="0" aria-label="فتح الدعوة">
+  <div class="cover-canvas-wrap">
+    <canvas id="coverCanvas" width="900" height="1260"></canvas>
+    <button id="waxSealHit" type="button" aria-label="فتح الغلاف الشمعي"></button>
+  </div>
+</div>
+
+<main class="editorial-page" id="invitationApp">
+  <nav class="top-nav" aria-label="أقسام الدعوة">
+    <a href="#detailsSection">DETAILS</a>
+    <a href="#venueSection">VENUE</a>
+    <a href="#rsvpSection">RSVP</a>
+  </nav>
+
+  <header class="editorial-hero" id="detailsSection">
+    <div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <p class="quran-verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا</p>
+    <div class="quran-ref">﴿ سورة الرّوم، الآية 21 ﴾</div>
+
+    <div class="hero-kicker">THE WEDDING OF</div>
+
+    <div class="hero-couple">
+      <div class="hero-name">Mohammed</div>
+      <div class="hero-amp">and</div>
+      <div class="hero-name">Amal</div>
+    </div>
+
+    <div class="hero-date-line">May 23, 2027</div>
+    <div class="hero-city-line">Ottawa, Ontario · Canada</div>
+  </header>
+
+  <div class="editorial-rule"></div>
+
+  <section class="editorial-section" id="venueSection">
+    <div class="section-eyebrow">THE CELEBRATION</div>
+    <h2 class="section-heading">BLU LEGACY CONVENTION CENTRE</h2>
+    <p class="section-copy">3750 N Bowesville Rd<br/>Ottawa, ON K1V 1B8, Canada</p>
+
+    <a class="outline-pill-btn" href="https://maps.app.goo.gl/GrUGGNdWLTw3dp3c6?g_st=ic" target="_blank" rel="noopener noreferrer">
+      <span>VIEW LOCATION</span>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2Z" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.7"/>
+      </svg>
+    </a>
+  </section>
+
+  <div class="editorial-rule"></div>
+
+  <section class="editorial-section" id="rsvpSection">
+    <div class="section-eyebrow">KINDLY RSVP</div>
+    <h2 class="section-heading">JOIN US FOR THE DAY</h2>
+    <p class="section-copy">Please confirm your attendance<br/>by visiting our RSVP link</p>
+
+    <button class="solid-rsvp-btn" id="openRsvpBtn" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="12" cy="12" rx="4.5" ry="9.5" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="2.8" y1="12" x2="21.2" y2="12" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+      <span>AMALANDMOHAMMED.COM/RSVP</span>
+    </button>
+
+    <div class="deadline-note">
+      YOUR RESPONSE IS KINDLY REQUESTED
+      <span>BY APRIL 1, 2027</span>
+    </div>
+  </section>
+
+  <footer class="editorial-footer">
+    <button id="secretHeartBtn" type="button" aria-label="Private RSVP">
+      <svg width="18" height="16" viewBox="0 0 24 22" fill="none">
+        <path d="M12 20.2C12 20.2 2.2 13.8 2.2 6.8C2.2 4.1 4.3 2 6.9 2C8.7 2 10.3 2.9 12 4.6C13.7 2.9 15.3 2 17.1 2C19.7 2 21.8 4.1 21.8 6.8C21.8 13.8 12 20.2 12 20.2Z" stroke="#C2A266" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </footer>
+</main>
+
+<!-- RSVP MODAL -->
+<div class="modal-backdrop" id="rsvpModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle" dir="ltr">
+  <div class="rsvp-modal-card">
+    <button class="modal-close-btn" id="closeRsvpBtn" type="button" aria-label="Close">&times;</button>
+
+    <div class="rsvp-modal-scroll" id="rsvpModalScroll">
+      <div id="rsvpFormContainer">
+        <div class="modal-header-center">
+          <svg width="24" height="22" viewBox="0 0 24 22" fill="none">
+            <path d="M12 20.2C12 20.2 2.2 13.8 2.2 6.8C2.2 4.1 4.3 2 6.9 2C8.7 2 10.3 2.9 12 4.6C13.7 2.9 15.3 2 17.1 2C19.7 2 21.8 4.1 21.8 6.8C21.8 13.8 12 20.2 12 20.2Z" stroke="#C2A266" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <div class="modal-title-en" id="rsvpModalTitle">KINDLY RSVP</div>
+          <p class="modal-subtitle">Please enter your full name and add any family members attending with you</p>
+        </div>
+
+        <form id="rsvpForm">
+          <div class="field-group">
+            <label class="field-label" for="primaryGuestName">
+              <span>Full Name *</span>
+            </label>
+            <input type="text" id="primaryGuestName" class="text-input" placeholder="e.g. Mohammed Qozat" required />
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <span>Will you be attending?</span>
+            </div>
+            <div class="attendance-row">
+              <button type="button" class="choice-btn active-accept" id="acceptBtn" data-val="attending">
+                <span>✓</span>
+                <span>Joyfully Accepts</span>
+              </button>
+              <button type="button" class="choice-btn" id="declineBtn" data-val="declined">
+                <span>✕</span>
+                <span>Regretfully Declines</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="family-members-box">
+            <div class="family-box-header">
+              <span>Accompanying Family Members</span>
+              <span class="family-count-badge" id="familyTotalBadge">Total Guests: 1</span>
+            </div>
+            <div id="extraMembersList"></div>
+            <button type="button" class="add-family-btn" id="addFamilyMemberBtn">
+              <span>+ Add Another Family Member</span>
+            </button>
+          </div>
+
+          <div class="field-group" style="margin-bottom:6px;">
+            <label class="field-label" for="dietaryNotes">
+              <span>Dietary Restrictions or Notes (Optional)</span>
+            </label>
+            <textarea id="dietaryNotes" class="textarea-input" rows="2" placeholder="Any dietary notes or messages..."></textarea>
+          </div>
+        </form>
+      </div>
+
+      <div class="rsvp-success-msg" id="rsvpSuccessMsg">
+        <div style="font-size:34px;color:#4E6655;margin-bottom:8px;">✓</div>
+        <h3 style="margin:0 0 6px;color:#374239;">RSVP Confirmed</h3>
+        <p id="rsvpSummaryText" style="color:#6A746C;font-size:14px;margin:0 0 18px;"></p>
+        <button type="button" class="small-action-btn primary" id="doneRsvpBtn">Close</button>
+      </div>
+    </div>
+
+    <div class="rsvp-modal-footer" id="rsvpModalFooter">
+      <button type="submit" form="rsvpForm" class="submit-rsvp-btn" id="submitRsvpBtn">
+        <span>SUBMIT RSVP</span>
+        <span>♡</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVATE HOST DASHBOARD MODAL -->
+<div class="modal-backdrop" id="adminModalBackdrop" role="dialog" aria-modal="true">
+  <div class="admin-modal-card">
+    <button class="modal-close-btn" id="closeAdminBtn" type="button" aria-label="إغلاق">&times;</button>
+
+    <div id="adminLockView">
+      <h3 style="margin:4px 0 12px;color:#374239;">Private Access</h3>
+      <div style="display:flex;gap:8px;">
+        <input type="password" id="adminPinInput" class="text-input" placeholder="Access code" />
+        <button type="button" class="small-action-btn primary" id="unlockAdminBtn">Unlock</button>
+      </div>
+      <div id="adminPinError" style="color:#9E3B3B;font-size:12.5px;margin-top:6px;display:none;">Invalid code</div>
+    </div>
+
+    <div id="adminDashboardView" style="display:none;">
+      <h3 style="margin:2px 0 8px;color:#374239;">RSVP Guest List</h3>
+
+      <div class="sync-status-note" id="syncStatusNote"></div>
+
+      <div class="admin-stats-grid">
+        <div class="stat-box">
+          <div class="stat-num" id="statFamilies">0</div>
+          <div class="stat-lbl">Families</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statAttendingPeople">0</div>
+          <div class="stat-lbl">Attending</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="statDeclinedFamilies">0</div>
+          <div class="stat-lbl">Declined</div>
+        </div>
+      </div>
+
+      <input type="text" id="adminSearchInput" class="text-input" placeholder="Search guest or family member..." style="margin-bottom:8px;" />
+
+      <div class="admin-actions-bar">
+        <button type="button" class="small-action-btn primary" id="refreshSharedBtn">Refresh</button>
+        <button type="button" class="small-action-btn primary" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="small-action-btn" id="configureSyncBtn">Sync Link</button>
+        <button type="button" class="small-action-btn danger" id="clearAllRsvpBtn">Clear All</button>
+      </div>
+
+      <div id="syncConfigPanel" style="display:none;background:#F4EEE3;border:1px solid rgba(194,162,102,0.4);border-radius:12px;padding:12px;margin-bottom:12px;">
+        <div style="font-size:12.5px;font-weight:700;color:#374239;margin-bottom:6px;">Sync Endpoint URL (Google Apps Script / Formspree / Webhook):</div>
+        <input type="url" id="sharedEndpointInput" class="text-input" placeholder="https://..." style="margin-bottom:8px;" />
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="small-action-btn primary" id="saveEndpointBtn">Save</button>
+          <button type="button" class="small-action-btn" id="hideEndpointBtn">Close</button>
+        </div>
+      </div>
+
+      <div id="familiesListContainer"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'mohammed_amal_wedding_families_v3';
+  const ENDPOINT_STORAGE_KEY = 'mohammed_amal_wedding_endpoint_v3';
+  const DEFAULT_ENDPOINT = '';
+  const ADMIN_PIN = '2027';
+
+  function getEndpoint() {
+    try {
+      return (localStorage.getItem(ENDPOINT_STORAGE_KEY) || DEFAULT_ENDPOINT || '').trim();
+    } catch (e) {
+      return DEFAULT_ENDPOINT;
+    }
+  }
+
+  function setEndpoint(url) {
+    try {
+      localStorage.setItem(ENDPOINT_STORAGE_KEY, (url || '').trim());
+    } catch (e) {}
+  }
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') {
+      ctx.roundRect(x, y, w, h, r);
+    } else {
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+  }
+
+  function drawPhotographicCover() {
+    const canvas = document.getElementById('coverCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.save();
+    const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+    bgGrad.addColorStop(0, '#F5EDE0');
+    bgGrad.addColorStop(0.5, '#EFE5D5');
+    bgGrad.addColorStop(1, '#E8DCC9');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.strokeStyle = 'rgba(155, 136, 108, 0.08)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 8) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+    }
+    for (let y = 0; y < h; y += 8) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+
+    const sunGrad = ctx.createRadialGradient(w * 0.85, h * 0.12, 40, w * 0.65, h * 0.35, w * 0.9);
+    sunGrad.addColorStop(0, 'rgba(255, 252, 245, 0.55)');
+    sunGrad.addColorStop(1, 'rgba(255, 252, 245, 0)');
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.fillStyle = 'rgba(143, 163, 145, 0.42)';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.52, 0);
+    ctx.bezierCurveTo(w * 0.66, h * 0.12, w * 0.78, h * 0.25, w, h * 0.36);
+    ctx.lineTo(w, 0); ctx.closePath(); ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.62);
+    ctx.bezierCurveTo(w * 0.22, h * 0.75, w * 0.34, h * 0.88, w * 0.42, h);
+    ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+
+    function drawBabysBreath(cx, cy, count, radius) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(138, 148, 130, 0.5)';
+      ctx.lineWidth = 1.2;
+      for (let i = 0; i < count; i++) {
+        const angle = (i * 2.39996) % (Math.PI * 2);
+        const dist = (Math.sqrt(i + 1) / Math.sqrt(count)) * radius;
+        const bx = cx + Math.cos(angle) * dist;
+        const by = cy + Math.sin(angle) * dist;
+        ctx.beginPath(); ctx.moveTo(cx, cy);
+        ctx.quadraticCurveTo((cx + bx) / 2, (cy + by) / 2 - 8, bx, by); ctx.stroke();
+        ctx.fillStyle = '#FFFDF9';
+        ctx.beginPath(); ctx.arc(bx, by, 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    drawBabysBreath(115, 110, 48, 125);
+    drawBabysBreath(w - 115, h - 105, 52, 130);
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(40, 45, 40, 0.18)';
+    ctx.shadowBlur = 12; ctx.shadowOffsetY = 5;
+    ctx.fillStyle = '#F3ECE0';
+    ctx.beginPath(); ctx.arc(105, 475, 44, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(105, 695); ctx.rotate(-0.28);
+    ctx.strokeStyle = '#C6A358'; ctx.fillStyle = '#D9B972'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(0, 85); ctx.lineTo(0, -85); ctx.stroke();
+    for (let k = -60; k <= 60; k += 24) {
+      ctx.beginPath(); ctx.ellipse(-15, k, 15, 5.5, -0.35, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(15, k - 8, 15, 5.5, 0.35, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2); ctx.rotate(-0.045);
+    const cardW = 540, cardH = 820;
+
+    ctx.shadowColor = 'rgba(34, 44, 37, 0.26)';
+    ctx.shadowBlur = 36; ctx.shadowOffsetY = 18;
+    const sageGrad = ctx.createLinearGradient(-cardW / 2, -cardH / 2, cardW / 2, cardH / 2);
+    sageGrad.addColorStop(0, '#96A899'); sageGrad.addColorStop(0.5, '#869989'); sageGrad.addColorStop(1, '#758878');
+    ctx.fillStyle = sageGrad;
+    drawRoundedRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 10);
+    ctx.fill();
+    ctx.shadowColor = 'transparent';
+
+    const velW = 430;
+    ctx.fillStyle = 'rgba(247, 244, 237, 0.56)';
+    ctx.fillRect(-velW / 2, -cardH / 2, velW, cardH);
+
+    function drawVellumBranch(x, y, rot, scale) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(scale, scale);
+      ctx.strokeStyle = 'rgba(248, 241, 226, 0.85)'; ctx.fillStyle = 'rgba(247, 238, 218, 0.78)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(0, 70); ctx.quadraticCurveTo(6, 0, -10, -75); ctx.stroke();
+      [-55, -32, -8, 18, 42].forEach((ly, idx) => {
+        ctx.beginPath(); ctx.ellipse(-12, ly, 12, 4.5, -0.45, 0, Math.PI * 2); ctx.fill();
+        if (idx < 4) { ctx.beginPath(); ctx.ellipse(12, ly - 8, 12, 4.5, 0.45, 0, Math.PI * 2); ctx.fill(); }
+      });
+      ctx.restore();
+    }
+    drawVellumBranch(-155, -310, 0.25, 1.05);
+    drawVellumBranch(155, -305, -0.25, 1.05);
+    drawVellumBranch(-150, 300, 2.85, 1.05);
+    drawVellumBranch(150, 300, -2.85, 1.05);
+
+    ctx.fillStyle = 'rgba(255, 253, 248, 0.45)';
+    ctx.fillRect(-16, -cardH / 2, 32, cardH);
+
+    ctx.save();
+    ctx.fillStyle = 'rgba(252, 249, 242, 0.55)'; ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)'; ctx.lineWidth = 1;
+    ctx.fillRect(-w / 2 - 40, -22, w + 80, 44);
+    [[-105, -14, -0.22], [-98, 18, 0.24], [105, -14, 0.22], [98, 18, -0.24]].forEach(([bx, by, br]) => {
+      ctx.beginPath(); ctx.ellipse(bx, by, 76, 27, br, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+    ctx.restore();
+
+    ctx.save();
+    ctx.shadowColor = 'rgba(42, 48, 43, 0.28)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+    const sealGrad = ctx.createRadialGradient(-10, -10, 6, 0, 0, 56);
+    sealGrad.addColorStop(0, '#FBF7EE'); sealGrad.addColorStop(0.75, '#EFE7D8'); sealGrad.addColorStop(1, '#DDD2BE');
+    ctx.fillStyle = sealGrad;
+    ctx.beginPath(); ctx.arc(0, 0, 54, 0, Math.PI * 2); ctx.fill();
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = 'rgba(184, 170, 146, 0.65)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(165, 150, 125, 0.82)'; ctx.fillStyle = 'rgba(175, 160, 134, 0.72)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(0, -26); ctx.stroke();
+    for (let yOff = -16; yOff <= 16; yOff += 10) {
+      ctx.beginPath(); ctx.ellipse(-8, yOff, 8, 3.2, -0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(8, yOff - 4, 8, 3.2, 0.4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.restore();
+    ctx.restore();
+  }
+
+  drawPhotographicCover();
+
+  const coverOverlay = document.getElementById('coverOverlay');
+  const waxSealHit = document.getElementById('waxSealHit');
+  let coverOpened = false;
+
+  function openInvitationCover(e) {
+    if (e) e.stopPropagation();
+    if (coverOpened) return;
+    coverOpened = true;
+    coverOverlay.classList.add('opening');
+    setTimeout(() => coverOverlay.classList.add('hidden'), 580);
+  }
+
+  coverOverlay.addEventListener('click', openInvitationCover);
+  waxSealHit.addEventListener('click', openInvitationCover);
+  coverOverlay.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInvitationCover(e); }
+  });
+
+  const rsvpModalBackdrop = document.getElementById('rsvpModalBackdrop');
+  const openRsvpBtn = document.getElementById('openRsvpBtn');
+  const closeRsvpBtn = document.getElementById('closeRsvpBtn');
+  const doneRsvpBtn = document.getElementById('doneRsvpBtn');
+  const acceptBtn = document.getElementById('acceptBtn');
+  const declineBtn = document.getElementById('declineBtn');
+  const addFamilyMemberBtn = document.getElementById('addFamilyMemberBtn');
+  const extraMembersList = document.getElementById('extraMembersList');
+  const familyTotalBadge = document.getElementById('familyTotalBadge');
+  const primaryGuestNameInput = document.getElementById('primaryGuestName');
+  const dietaryNotesInput = document.getElementById('dietaryNotes');
+  const rsvpForm = document.getElementById('rsvpForm');
+  const rsvpFormContainer = document.getElementById('rsvpFormContainer');
+  const rsvpSuccessMsg = document.getElementById('rsvpSuccessMsg');
+  const rsvpSummaryText = document.getElementById('rsvpSummaryText');
+  const rsvpModalFooter = document.getElementById('rsvpModalFooter');
+  const rsvpModalScroll = document.getElementById('rsvpModalScroll');
+
+  let attendanceStatus = 'attending';
+
+  function updateFamilyCountBadge() {
+    const extraCount = extraMembersList.querySelectorAll('.family-member-input').length;
+    familyTotalBadge.textContent = `Total Guests: ${1 + extraCount}`;
+  }
+
+  function addFamilyMemberInput(initialValue = '') {
+    const row = document.createElement('div');
+    row.className = 'family-member-row';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'text-input family-member-input';
+    input.placeholder = 'Additional family member full name...';
+    input.value = initialValue;
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'remove-member-btn';
+    removeBtn.setAttribute('aria-label', 'Remove member');
+    removeBtn.innerHTML = '&times;';
+    removeBtn.addEventListener('click', () => {
+      row.remove();
+      updateFamilyCountBadge();
+    });
+
+    row.appendChild(input);
+    row.appendChild(removeBtn);
+    extraMembersList.appendChild(row);
+    updateFamilyCountBadge();
+  }
+
+  addFamilyMemberBtn.addEventListener('click', () => addFamilyMemberInput(''));
+
+  acceptBtn.addEventListener('click', () => {
+    attendanceStatus = 'attending';
+    acceptBtn.classList.add('active-accept');
+    declineBtn.classList.remove('active-decline');
+  });
+
+  declineBtn.addEventListener('click', () => {
+    attendanceStatus = 'declined';
+    declineBtn.classList.add('active-decline');
+    acceptBtn.classList.remove('active-accept');
+  });
+
+  function resetRsvpForm() {
+    rsvpForm.reset();
+    extraMembersList.innerHTML = '';
+    attendanceStatus = 'attending';
+    acceptBtn.classList.add('active-accept');
+    declineBtn.classList.remove('active-decline');
+    updateFamilyCountBadge();
+    rsvpFormContainer.style.display = 'block';
+    rsvpSuccessMsg.classList.remove('show');
+    rsvpModalFooter.style.display = 'block';
+    rsvpModalScroll.scrollTop = 0;
+  }
+
+  openRsvpBtn.addEventListener('click', () => {
+    resetRsvpForm();
+    rsvpModalBackdrop.classList.add('open');
+  });
+
+  function closeRsvpModal() { rsvpModalBackdrop.classList.remove('open'); }
+  closeRsvpBtn.addEventListener('click', closeRsvpModal);
+  doneRsvpBtn.addEventListener('click', closeRsvpModal);
+  rsvpModalBackdrop.addEventListener('click', (e) => { if (e.target === rsvpModalBackdrop) closeRsvpModal(); });
+
+  function getLocalFamilies() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch (err) { return []; }
+  }
+
+  function saveLocalFamilies(list) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (err) {}
+  }
+
+  function mergeFamilies(primaryList, secondaryList) {
+    const map = new Map();
+    [...(secondaryList || []), ...(primaryList || [])].forEach(item => {
+      if (item && item.id) map.set(item.id, item);
+    });
+    return Array.from(map.values());
+  }
+
+  async function sendToEndpoint(familyRecord) {
+    const endpoint = getEndpoint();
+    if (!endpoint) return false;
+    try {
+      if (endpoint.includes('docs.google.com/forms')) {
+        const formData = new URLSearchParams();
+        formData.append('entry.familyHead', familyRecord.familyHead);
+        formData.append('entry.status', familyRecord.status);
+        formData.append('entry.members', familyRecord.members.join(' | '));
+        formData.append('entry.notes', familyRecord.notes || '');
+        await fetch(endpoint, { method: 'POST', mode: 'no-cors', body: formData });
+        return true;
+      }
+      await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'add_family', family: familyRecord })
+      });
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  async function loadFamilies(fetchRemote = false) {
+    const localList = getLocalFamilies();
+    const endpoint = getEndpoint();
+    if (!fetchRemote || !endpoint || endpoint.includes('docs.google.com/forms')) {
+      return { families: localList, connected: Boolean(endpoint) };
+    }
+    try {
+      const sep = endpoint.includes('?') ? '&' : '?';
+      const res = await fetch(`${endpoint}${sep}action=list_families&t=${Date.now()}`);
+      if (!res.ok) return { families: localList, connected: true };
+      const data = await res.json();
+      const remoteList = Array.isArray(data) ? data : (Array.isArray(data.families) ? data : []);
+      const merged = mergeFamilies(remoteList, localList);
+      saveLocalFamilies(merged);
+      return { families: merged, connected: true };
+    } catch (err) {
+      return { families: localList, connected: true };
+    }
+  }
+
+  rsvpForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const leadName = primaryGuestNameInput.value.trim();
+    if (!leadName) { primaryGuestNameInput.focus(); return; }
+
+    const extraNames = Array.from(extraMembersList.querySelectorAll('.family-member-input'))
+      .map(inp => inp.value.trim())
+      .filter(Boolean);
+
+    const allMembers = [leadName, ...extraNames];
+    const notes = dietaryNotesInput.value.trim();
+
+    const familyRecord = {
+      id: 'fam_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      familyHead: leadName,
+      members: allMembers,
+      totalCount: allMembers.length,
+      status: attendanceStatus,
+      notes: notes,
+      submittedAt: new Date().toLocaleString('en-US')
+    };
+
+    const existing = getLocalFamilies();
+    existing.unshift(familyRecord);
+    saveLocalFamilies(existing);
+
+    await sendToEndpoint(familyRecord);
+
+    rsvpFormContainer.style.display = 'none';
+    rsvpModalFooter.style.display = 'none';
+    rsvpSuccessMsg.classList.add('show');
+    rsvpModalScroll.scrollTop = 0;
+
+    rsvpSummaryText.textContent = attendanceStatus === 'attending'
+      ? `Recorded for ${leadName} (${allMembers.length} guest${allMembers.length > 1 ? 's' : ''}): ${allMembers.join(', ')}`
+      : `We have noted ${leadName}'s regrets and send our warmest wishes.`;
+  });
+
+  const secretHeartBtn = document.getElementById('secretHeartBtn');
+  const adminModalBackdrop = document.getElementById('adminModalBackdrop');
+  const closeAdminBtn = document.getElementById('closeAdminBtn');
+  const adminLockView = document.getElementById('adminLockView');
+  const adminDashboardView = document.getElementById('adminDashboardView');
+  const adminPinInput = document.getElementById('adminPinInput');
+  const unlockAdminBtn = document.getElementById('unlockAdminBtn');
+  const adminPinError = document.getElementById('adminPinError');
+  const adminSearchInput = document.getElementById('adminSearchInput');
+  const familiesListContainer = document.getElementById('familiesListContainer');
+  const exportCsvBtn = document.getElementById('exportCsvBtn');
+  const refreshSharedBtn = document.getElementById('refreshSharedBtn');
+  const configureSyncBtn = document.getElementById('configureSyncBtn');
+  const syncConfigPanel = document.getElementById('syncConfigPanel');
+  const sharedEndpointInput = document.getElementById('sharedEndpointInput');
+  const saveEndpointBtn = document.getElementById('saveEndpointBtn');
+  const hideEndpointBtn = document.getElementById('hideEndpointBtn');
+  const syncStatusNote = document.getElementById('syncStatusNote');
+  const clearAllRsvpBtn = document.getElementById('clearAllRsvpBtn');
+
+  function openAdminModal() {
+    adminModalBackdrop.classList.add('open');
+    adminLockView.style.display = 'block';
+    adminDashboardView.style.display = 'none';
+    adminPinError.style.display = 'none';
+    adminPinInput.value = '';
+    setTimeout(() => adminPinInput.focus(), 60);
+  }
+
+  secretHeartBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openAdminModal();
+  });
+
+  if (window.location.search.includes('admin=1')) openAdminModal();
+
+  unlockAdminBtn.addEventListener('click', () => {
+    if (adminPinInput.value.trim() === ADMIN_PIN) {
+      adminPinError.style.display = 'none';
+      adminLockView.style.display = 'none';
+      adminDashboardView.style.display = 'block';
+      renderAdminDashboard(true);
+    } else {
+      adminPinError.style.display = 'block';
+    }
+  });
+
+  adminPinInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      unlockAdminBtn.click();
+    }
+  });
+
+  closeAdminBtn.addEventListener('click', () => adminModalBackdrop.classList.remove('open'));
+  adminModalBackdrop.addEventListener('click', (e) => { if (e.target === adminModalBackdrop) adminModalBackdrop.classList.remove('open'); });
+
+  configureSyncBtn.addEventListener('click', () => {
+    sharedEndpointInput.value = getEndpoint();
+    syncConfigPanel.style.display = syncConfigPanel.style.display === 'none' ? 'block' : 'none';
+  });
+  hideEndpointBtn.addEventListener('click', () => { syncConfigPanel.style.display = 'none'; });
+  saveEndpointBtn.addEventListener('click', () => {
+    setEndpoint(sharedEndpointInput.value);
+    syncConfigPanel.style.display = 'none';
+    renderAdminDashboard(true);
+  });
+  refreshSharedBtn.addEventListener('click', () => renderAdminDashboard(true));
+
+  async function renderAdminDashboard(fetchRemote = false) {
+    const result = await loadFamilies(fetchRemote);
+    const families = result.families || [];
+
+    if (result.connected) {
+      syncStatusNote.textContent = 'Sync endpoint active: responses are sent automatically.';
+    } else {
+      syncStatusNote.textContent = 'Local storage active. Connect a sync URL via "Sync Link" to collect responses across devices.';
+    }
+
+    const query = (adminSearchInput.value || '').trim().toLowerCase();
+    const attendingFamilies = families.filter(f => f.status === 'attending');
+    const declinedFamilies = families.filter(f => f.status === 'declined');
+    const totalAttendingPeople = attendingFamilies.reduce((sum, f) => sum + (f.totalCount || (f.members && f.members.length) || 1), 0);
+
+    document.getElementById('statFamilies').textContent = families.length;
+    document.getElementById('statAttendingPeople').textContent = totalAttendingPeople;
+    document.getElementById('statDeclinedFamilies').textContent = declinedFamilies.length;
+
+    const filtered = families.filter(f => {
+      if (!query) return true;
+      return [f.familyHead, ...(f.members || []), f.notes || ''].join(' ').toLowerCase().includes(query);
+    });
+
+    if (!filtered.length) {
+      familiesListContainer.innerHTML = '<p style="text-align:center;color:#6A746C;font-size:13.5px;padding:18px 0;">No responses yet.</p>';
+      return;
+    }
+
+    familiesListContainer.innerHTML = '';
+    filtered.forEach((fam, idx) => {
+      const membersArr = Array.isArray(fam.members) && fam.members.length ? fam.members : [fam.familyHead];
+      const card = document.createElement('div');
+      card.className = 'family-card-item';
+
+      const statusHtml = fam.status === 'attending'
+        ? `<span class="status-pill status-yes">Attending (${membersArr.length})</span>`
+        : `<span class="status-pill status-no">Declined</span>`;
+
+      const itemsHtml = membersArr.map((m, i) => `<li>${escapeHtml(m)}${i === 0 ? ' <strong>(Primary)</strong>' : ''}</li>`).join('');
+      const notesHtml = fam.notes ? `<div style="font-size:12.5px;color:#6A746C;margin-top:4px;">Notes: ${escapeHtml(fam.notes)}</div>` : '';
+
+      card.innerHTML = `
+        <div class="family-card-top">
+          <div style="font-weight:700;color:#374239;font-size:14.5px;">#${idx + 1}: ${escapeHtml(fam.familyHead)}</div>
+          ${statusHtml}
+        </div>
+        <ol class="members-list-ol">${itemsHtml}</ol>
+        ${notesHtml}
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;color:#8A928B;">
+          <span>${escapeHtml(fam.submittedAt || '')}</span>
+          <button type="button" class="small-action-btn danger" data-del-id="${escapeHtml(fam.id)}" style="padding:4px 9px;font-size:11.5px;">Delete</button>
+        </div>
+      `;
+
+      card.querySelector('[data-del-id]').addEventListener('click', () => {
+        const updated = getLocalFamilies().filter(item => item.id !== fam.id);
+        saveLocalFamilies(updated);
+        renderAdminDashboard(false);
+      });
+
+      familiesListContainer.appendChild(card);
+    });
+  }
+
+  adminSearchInput.addEventListener('input', () => renderAdminDashboard(false));
+
+  exportCsvBtn.addEventListener('click', () => {
+    const families = getLocalFamilies();
+    if (!families.length) return;
+    const rows = [['#', 'Primary Guest', 'Status', 'Guest Count', 'Members', 'Notes', 'Submitted At']];
+    families.forEach((f, i) => {
+      const membersArr = Array.isArray(f.members) && famHasMembers(f) ? f.members : [f.familyHead];
+      rows.push([i + 1, f.familyHead, f.status === 'attending' ? 'Attending' : 'Declined', membersArr.length, membersArr.join(' | '), f.notes || '', f.submittedAt || '']);
+    });
+    const csvContent = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'wedding-rsvp-guests.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  function famHasMembers(f) {
+    return Array.isArray(f.members) && f.members.length > 0;
+  }
+
+  clearAllRsvpBtn.addEventListener('click', () => {
+    saveLocalFamilies([]);
+    renderAdminDashboard(false);
+  });
+
+  function escapeHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+})();
+</script>
+</body>
+</html>
